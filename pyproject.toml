@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zombiecull"
+version = "1.0.0"
+description = "Zombie resource cleaner — safe FinOps cleanup for cloud resources"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Abhishek Verma" }]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+zombiecull = "zombiecull.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["zombiecull*"]

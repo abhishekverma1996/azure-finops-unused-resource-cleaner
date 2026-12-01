@@ -1,0 +1,31 @@
+{
+  "resources": [
+    { "id": "vol-zombie", "type": "disk", "region": "centralindia",
+      "tags": { "owner": "dev-team" },
+      "props": { "attached_to": null, "age_days": 60, "refs": [] } },
+    { "id": "vol-attached", "type": "disk", "region": "centralindia",
+      "tags": { "owner": "dev-team" },
+      "props": { "attached_to": "vm-active", "age_days": 100, "refs": [] } },
+    { "id": "vol-young", "type": "disk", "region": "centralindia",
+      "tags": { "owner": "dev-team" },
+      "props": { "attached_to": null, "age_days": 5, "refs": [] } },
+    { "id": "vm-idle", "type": "instance", "region": "centralindia",
+      "tags": { "owner": "dev-team" },
+      "props": { "idle_days": 30, "refs": [] } },
+    { "id": "vm-active", "type": "instance", "region": "centralindia",
+      "tags": { "owner": "dev-team" },
+      "props": { "idle_days": 0, "refs": ["vol-attached", "snap-referenced"] } },
+    { "id": "snap-old", "type": "snapshot", "region": "centralindia",
+      "tags": { "owner": "data" },
+      "props": { "age_days": 200, "refs": [] } },
+    { "id": "snap-new", "type": "snapshot", "region": "centralindia",
+      "tags": { "owner": "data" },
+      "props": { "age_days": 10, "refs": [] } },
+    { "id": "snap-referenced", "type": "snapshot", "region": "centralindia",
+      "tags": { "owner": "data" },
+      "props": { "age_days": 500, "refs": [] } },
+    { "id": "lb-empty", "type": "load_balancer", "region": "centralindia",
+      "tags": { "owner": "platform" },
+      "props": { "empty_pool_days": 20, "refs": [] } }
+  ]
+}
