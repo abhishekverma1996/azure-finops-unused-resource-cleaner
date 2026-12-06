@@ -1,0 +1,23 @@
+{
+  "_comment": "Example Azure Policy initiative assignments for governance. Deploy via azurerm_policy_assignment or az policy assignment create.",
+  "initiatives": [
+    {
+      "name": "Deny-Public-IP",
+      "definition_display_name": "Not allowed resource types (Microsoft.Network/publicIPAddresses)",
+      "scope": "management group: Landing Zones",
+      "effect": "Deny"
+    },
+    {
+      "name": "Enforce-Tags",
+      "definition_display_name": "Require tag: owner",
+      "scope": "subscription: platform",
+      "effect": "Deny"
+    },
+    {
+      "name": "Allowed-Locations",
+      "definition_display_name": "Allowed locations (centralindia, southindia)",
+      "scope": "subscription: workloads",
+      "effect": "Deny"
+    }
+  ]
+}

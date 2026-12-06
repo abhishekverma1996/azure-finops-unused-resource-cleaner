@@ -125,6 +125,25 @@ snap-referenced        snapshot       protected  medium  data      referenced by
 └── .github/workflows/ci.yml
 ```
 
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Inventory JSON] --> B[CloudProvider]
+    B --> C[Engine.analyse]
+    C --> D[Findings: zombie / protected]
+    D --> E[Plan: risk-ranked]
+    E --> F[cost_estimator.py: $/mo]
+    F --> G[Cull --apply]
+```
+
+## Cost attribution & governance
+
+- `scripts/cost_estimator.py` attaches an estimated monthly USD waste per
+  finding (from a price table) so the plan answers **"how much can we save?"**
+- `governance/` contains sample Azure policy assignments (deny public IP,
+  require owner tag, allowed locations) to prevent new zombies from appearing.
+
 ## Author
 
 **Abhishek Verma** — DevOps & SRE (Azure · Kubernetes · Terraform)
